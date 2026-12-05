@@ -30,26 +30,26 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-[90] bg-[#111] shadow-lg shadow-black/20 py-3">
-      <div className="max-w-7xl mx-auto section-padding flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group">
+    <header className="fixed top-0 left-0 right-0 z-[90] bg-[#111] border-b border-white/5 shadow-lg shadow-black/20 py-3">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 min-[1400px]:px-10 flex items-center justify-between gap-6">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5 group">
           <Image
-            src="/images/logo-transparent.webp"
+            src="/icon-192.webp"
             alt="Jack of All Blades Logo"
-            width={36}
-            height={36}
-            className="rounded-md"
+            width={40}
+            height={40}
+            className="rounded-lg"
           />
-          <div className="font-heading font-bold text-lg tracking-tight">
+          <div className="font-heading font-bold text-lg min-[1400px]:text-xl tracking-tight whitespace-nowrap">
             <span className="text-white">Jack of All</span>{" "}
             <span className="text-forest-400">Blades</span>
           </div>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-3 xl:gap-4">
+        <nav className="hidden min-[1120px]:flex items-center gap-4 xl:gap-6 min-[1400px]:gap-7">
           <Link
             href="/"
-            className="whitespace-nowrap text-[14px] font-medium tracking-wide uppercase transition-colors text-white hover:text-forest-400"
+            className="whitespace-nowrap text-[13px] min-[1400px]:text-sm font-medium tracking-[0.06em] uppercase transition-colors text-white/90 hover:text-forest-400"
           >
             Home
           </Link>
@@ -75,7 +75,7 @@ export default function Navbar() {
               onKeyDown={(e) => {
                 if (e.key === "Escape") setServicesOpen(false);
               }}
-              className="flex items-center gap-1 whitespace-nowrap text-[14px] font-medium tracking-wide uppercase transition-colors text-white hover:text-forest-400"
+              className="flex items-center gap-1 whitespace-nowrap text-[13px] min-[1400px]:text-sm font-medium tracking-[0.06em] uppercase transition-colors text-white/90 hover:text-forest-400"
             >
               Services
               <ChevronDown
@@ -116,7 +116,7 @@ export default function Navbar() {
 
           <Link
             href="/service-areas"
-            className="whitespace-nowrap text-[14px] font-medium tracking-wide uppercase transition-colors text-white hover:text-forest-400"
+            className="whitespace-nowrap text-[13px] min-[1400px]:text-sm font-medium tracking-[0.06em] uppercase transition-colors text-white/90 hover:text-forest-400"
           >
             Service Areas
           </Link>
@@ -125,23 +125,23 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap text-[14px] font-medium tracking-wide uppercase transition-colors text-white hover:text-forest-400"
+              className={`${link.href === "/contact" ? "hidden xl:inline " : ""}whitespace-nowrap text-[13px] min-[1400px]:text-sm font-medium tracking-[0.06em] uppercase transition-colors text-white/90 hover:text-forest-400`}
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden min-[1120px]:flex shrink-0 items-center gap-2.5">
           <Link
             href="/contact"
-            className="flex items-center gap-2 bg-forest-600 hover:bg-forest-500 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-all hover:shadow-lg hover:shadow-forest-600/25"
+            className="flex items-center whitespace-nowrap bg-forest-600 hover:bg-forest-500 text-white px-4 min-[1400px]:px-5 py-2.5 rounded-lg text-sm font-semibold transition-all hover:shadow-lg hover:shadow-forest-600/25"
           >
             <span>Free Estimate</span>
           </Link>
           <a
             href="tel:6162508044"
-            className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all border border-dark-500 hover:border-forest-500/50 text-dark-100 hover:text-forest-400"
+            className="flex items-center gap-2 whitespace-nowrap px-4 min-[1400px]:px-5 py-2.5 rounded-lg text-sm font-semibold transition-all border border-white/15 hover:border-forest-500/50 text-dark-100 hover:text-forest-400"
           >
             <Phone size={16} />
             <span>Call Now</span>
@@ -151,7 +151,7 @@ export default function Navbar() {
         <button
           onClick={() => setIsOpen(!isOpen)}
           type="button"
-          className="lg:hidden text-white p-3 -m-1 relative z-[10000] min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation"
+          className="min-[1120px]:hidden text-white p-3 -m-1 relative z-[10000] min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation"
           aria-label="Toggle menu"
           aria-expanded={isOpen}
         >
@@ -163,7 +163,7 @@ export default function Navbar() {
         mounted &&
         createPortal(
           <div
-            className="lg:hidden fixed inset-0 top-0 bg-[#111] z-[9999] pointer-events-auto touch-manipulation overscroll-contain overflow-y-auto flex flex-col items-center justify-start gap-2 py-20 px-6"
+            className="min-[1120px]:hidden fixed inset-0 top-0 bg-[#111] z-[9999] pointer-events-auto touch-manipulation overscroll-contain overflow-y-auto flex flex-col items-center justify-start gap-2 py-20 px-6"
             aria-hidden={!isOpen}
             style={{ zIndex: 9999 }}
           >
