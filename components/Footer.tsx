@@ -13,7 +13,7 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-4">
               <Image
-                src="/images/logo-transparent.webp"
+                src="/icon-192.webp"
                 alt="Jack of All Blades Logo"
                 width={36}
                 height={36}
