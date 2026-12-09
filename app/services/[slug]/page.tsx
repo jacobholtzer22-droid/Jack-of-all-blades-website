@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Check, MapPin } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import CTABanner from "@/components/CTABanner";
+import QuoteForm from "@/components/QuoteForm";
 import { BLUR_DATA_URL } from "@/lib/constants";
 import { getServiceBySlug, SERVICE_SLUGS, SERVICES } from "@/data/services";
 import { ALL_SERVICE_AREAS, getServiceAreaLink } from "@/data/serviceAreas";
@@ -106,6 +107,18 @@ export default async function ServicePage({ params }: Props) {
         titleAccent=", MI"
         description={service.intro}
       />
+
+      <section id="quote" aria-labelledby="quote-heading" className="relative bg-earthy-900 pt-10 sm:pt-14">
+        <div className="relative z-10 max-w-xl mx-auto section-padding">
+          <h2 id="quote-heading" className="font-heading font-bold text-2xl sm:text-3xl text-white mb-2">
+            Get a free quote
+          </h2>
+          <p className="text-dark-200 text-base leading-relaxed mb-6">
+            Tell us about your property and we will get back to you.
+          </p>
+          <QuoteForm />
+        </div>
+      </section>
 
       <section className="relative pb-24 sm:pb-32 overflow-hidden">
         <div className="absolute inset-0 bg-earthy-900" />
