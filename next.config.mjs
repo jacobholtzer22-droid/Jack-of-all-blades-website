@@ -50,7 +50,7 @@ const nextConfig = {
       {
         source: "/:path*.ico",
         headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+          { key: "Cache-Control", value: "public, max-age=86400" },
         ],
       },
       {
@@ -60,6 +60,12 @@ const nextConfig = {
       {
         source: "/:path*.webp",
         headers: [{ key: "Cache-Control", value: oneYear }],
+      },
+      // Search-result and home-screen icons: short cache so changes get picked up.
+      // Listed after the *.png rule, so this value wins.
+      {
+        source: "/:file(joab-icon-48|joab-icon-96|joab-icon-192|joab-icon-512|joab-apple-icon-180).png",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
       },
       // Manifest and other static JSON
       {
